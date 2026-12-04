@@ -1,0 +1,125 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | LASTB GRAPHICS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>LASTB GRAPHICS</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <div class="booking-heading">
+            <p class="hero-tag">LET'S CREATE SOMETHING AMAZING</p>
+            <h1>Book a Design Appointment</h1>
+            <p>Fill in your details and send your booking request through WhatsApp.</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Your WhatsApp Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="form-group">
+                <label for="service">Choose a Design Service</label>
+                <select id="service" required>
+                    <option value="">Select a service</option>
+                    <option>Logo Design</option>
+                    <option>Flyers and Posters</option>
+                    <option>Birthday Designs</option>
+                    <option>Church Designs</option>
+                    <option>Business Branding</option>
+                    <option>Social Media Graphics</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="details">Describe Your Design Project</label>
+                <textarea id="details" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Booking Request
+            </button>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 LASTB GRAPHICS. All Rights Reserved.</p>
+        <p>Designs that speak for you!</p>
+    </footer>
+
+    <script>
+        const bookingForm = document.getElementById("bookingForm");
+
+        bookingForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+            const details = document.getElementById("details").value.trim();
+
+            const message =
+                "NEW BOOKING REQUEST - LASTB GRAPHICS\n\n" +
+                "Customer Name: " + name + "\n" +
+                "Customer WhatsApp: " + phone + "\n" +
+                "Email: " + (email || "Not provided") + "\n" +
+                "Service: " + service + "\n" +
+                "Preferred Date: " + date + "\n" +
+                "Preferred Time: " + time + "\n" +
+                "Project Details: " + details;
+
+            const businessNumber = "2348081509799";
+
+            const whatsappURL =
+                "https://wa.me/" + businessNumber +
+                "?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+        });
+    </script>
+
+</body>
+</html>
